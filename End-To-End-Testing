@@ -1,0 +1,13 @@
+CMD as administrator
+1. crtmqm TESTMQ
+2. strmqm TESTMQ
+3. runmqsc TESTMQ
+4. DEFINE QLOCAL('test.MQ.Local')
+5. Create listener
+    DEFINE LISTENER('TEST.LISTENER') TRPTYPE(TCP) PORT(1415) CONTROL(QMGR)
+    START LISTENER('TEST.LISTENER')
+6. Create client channel
+     DEFINE CHANNEL('TEST.ADMIN.SVRCONN') CHLTYPE(SVRCONN) TRPTYPE(TCP)
+
+//Second CMD
+7. amqsget test.MQ.Local TESTMQ
