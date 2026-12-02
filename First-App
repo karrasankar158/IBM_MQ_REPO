@@ -10,6 +10,21 @@ pom.xml:
 			<version>4.1.2</version>
 </dependency>
 
+CMD as administrator
+1. crtmqm TEST1MQ
+2. strmqm TEST1MQ
+3. runmqsc TEST1MQ
+4. DEFINE QLOCAL('test1.MQ.Local')
+
+
+application.properties
+
+# IBM MQ Configuration
+ibm.mq.queueManager=TEST1MQ
+
+ibm.mq.user=karra
+ibm.mq.password=S281208@a
+
 
 package com.fsd;
 
@@ -52,13 +67,6 @@ public class IbmMqSpringBootApplication {
         };
     }
 }
-
-
-CMD as administrator
-1. crtmqm TEST1MQ
-2. strmqm TEST1MQ
-3. runmqsc TEST1MQ
-4. DEFINE QLOCAL('test1.MQ.Local')
 
 //Second CMD
 5. amqsget test1.MQ.Local TEST1MQ
