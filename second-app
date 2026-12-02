@@ -1,0 +1,8 @@
+
+strmqm TESTMQ
+runmqsc TESTMQ
+
+
+amqsput test.MQ.Local TESTMQ
+
+amqsget test.MQ.Local TESTMQ
