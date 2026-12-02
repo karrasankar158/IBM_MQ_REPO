@@ -1,0 +1,64 @@
+pom.xml:
+<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-webmvc</artifactId>
+</dependency>
+		<!-- IBM MQ JMS integration for Spring Boot 4 -->
+<dependency>
+			<groupId>com.ibm.mq</groupId>
+			<artifactId>mq-jms-spring-boot-starter</artifactId>
+			<version>4.1.2</version>
+</dependency>
+
+
+package com.fsd;
+
+import com.ibm.mq.MQQueue;
+import com.ibm.mq.MQQueueManager;
+import com.ibm.mq.MQMessage;
+import com.ibm.mq.MQPutMessageOptions;
+import com.ibm.mq.constants.CMQC;
+
+import org.springframework.boot.ApplicationRunner;
+import org.springframework.boot.SpringApplication;
+import org.springframework.boot.autoconfigure.SpringBootApplication;
+import org.springframework.context.annotation.Bean;
+
+@SpringBootApplication
+public class IbmMqSpringBootApplication {
+
+    public static void main(String[] args) {
+        SpringApplication.run(IbmMqSpringBootApplication.class, args);
+    }
+
+    @Bean
+    public ApplicationRunner sendMessage() {
+        return args -> {
+
+            MQQueueManager queueManager = new MQQueueManager("TESTMQ");
+
+            MQQueue queue = queueManager.accessQueue("test.MQ.Local",CMQC.MQOO_OUTPUT);
+
+            MQMessage message = new MQMessage();
+            message.format = CMQC.MQFMT_STRING;
+            message.writeString("Hello from Spring Boot1");
+
+            queue.put(message, new MQPutMessageOptions());
+
+            System.out.println("Message sent successfully to IBM MQ");
+
+            queue.close();
+            queueManager.disconnect();
+        };
+    }
+}
+
+
+CMD as administrator
+1. crtmqm TEST1MQ
+2. strmqm TEST1MQ
+3. runmqsc TEST1MQ
+4. DEFINE QLOCAL('test1.MQ.Local')
+
+//Second CMD
+5. amqsget test1.MQ.Local TEST1MQ
