@@ -1,0 +1,12 @@
+CMD as administrator
+1. crtmqm TEST3MQ
+2. strmqm TEST3MQ
+3. runmqsc TEST3MQ
+4. DEFINE QLOCAL('test3.MQ.Local')
+5. Create and start the listener
+6. DEFINE LISTENER('TEST3.LISTENER') TRPTYPE(TCP) PORT(1414) CONTROL(QMGR)
+    START LISTENER('TEST3.LISTENER')
+7. Create the SVRCONN channel
+DEFINE CHANNEL('TEST3.SVRCONN') CHLTYPE(SVRCONN) TRPTYPE(TCP)
+8.Question: Why did we use the following IBM MQ command to fix the 2035 (MQRC_NOT_AUTHORIZED) error?
+SET CHLAUTH('TEST3.SVRCONN') TYPE(BLOCKUSER) USERLIST('nobody') ACTION(ADD)
